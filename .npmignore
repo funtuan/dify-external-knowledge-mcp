@@ -1,0 +1,21 @@
+# Development files
+.env
+.env.example
+src/
+tsconfig.json
+*.log
+
+# Documentation (keep in package)
+# README.md, LICENSE, CHANGELOG.md will be included via package.json "files" field
+
+# Git files
+.git/
+.gitignore
+
+# Development
+node_modules/
+.DS_Store
+plan.md
+PUBLISHING.md
+CONTRIBUTING.md
+

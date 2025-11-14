@@ -1,0 +1,57 @@
+{
+  "name": "@funtuantw/dify-external-knowledge-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Dify External Knowledge API integration",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "dify-knowledge-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dify",
+    "knowledge-base",
+    "external-api",
+    "llm",
+    "ai"
+  ],
+  "author": "funtuantw",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/funtuan/dify-external-knowledge-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/funtuan/dify-external-knowledge-mcp/issues"
+  },
+  "homepage": "https://github.com/funtuan/dify-external-knowledge-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "dotenv": "^17.2.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
