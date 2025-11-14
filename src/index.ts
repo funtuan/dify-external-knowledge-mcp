@@ -8,6 +8,42 @@ import dotenv from "dotenv";
 // 載入環境變數
 dotenv.config();
 
+// 解析命令列參數
+function parseArgs(): {
+  endpoint?: string;
+  apiKey?: string;
+  knowledgeId?: string;
+} {
+  const args = process.argv.slice(2);
+  const result: { endpoint?: string; apiKey?: string; knowledgeId?: string } = {};
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    const nextArg = args[i + 1];
+
+    if (arg === "--endpoint" && nextArg) {
+      result.endpoint = nextArg;
+      i++;
+    } else if (arg === "--api-key" && nextArg) {
+      result.apiKey = nextArg;
+      i++;
+    } else if (arg === "--knowledge-id" && nextArg) {
+      result.knowledgeId = nextArg;
+      i++;
+    }
+  }
+
+  return result;
+}
+
+// 取得配置（優先使用命令列參數，其次使用環境變數）
+const cliArgs = parseArgs();
+const CONFIG = {
+  endpoint: cliArgs.endpoint || process.env.DIFY_KNOWLEDGE_ENDPOINT,
+  apiKey: cliArgs.apiKey || process.env.DIFY_API_KEY,
+  knowledgeId: cliArgs.knowledgeId || process.env.DIFY_KNOWLEDGE_ID,
+};
+
 // 定義 API 類型
 interface RetrievalRequest {
   knowledge_id: string;
@@ -114,17 +150,17 @@ server.registerTool(
     }),
   },
   async (args) => {
-    // 驗證環境變數
-    const endpoint = process.env.DIFY_KNOWLEDGE_ENDPOINT;
-    const apiKey = process.env.DIFY_API_KEY;
-    const knowledgeId = process.env.DIFY_KNOWLEDGE_ID;
+    // 驗證配置
+    const endpoint = CONFIG.endpoint;
+    const apiKey = CONFIG.apiKey;
+    const knowledgeId = CONFIG.knowledgeId;
 
     if (!endpoint || !apiKey || !knowledgeId) {
       return {
         content: [
           {
             type: "text",
-            text: "Error: DIFY_KNOWLEDGE_ENDPOINT, DIFY_API_KEY, and DIFY_KNOWLEDGE_ID environment variables must be set",
+            text: "Error: DIFY_KNOWLEDGE_ENDPOINT, DIFY_API_KEY, and DIFY_KNOWLEDGE_ID must be set via environment variables or command line arguments (--endpoint, --api-key, --knowledge-id)",
           },
         ],
         isError: true,
@@ -186,6 +222,12 @@ ${record.metadata ? `\n**Metadata**: ${JSON.stringify(record.metadata, null, 2)}
 
 // 啟動 Server
 async function main() {
+  // 顯示配置來源（僅在有配置時）
+  if (CONFIG.endpoint || CONFIG.apiKey || CONFIG.knowledgeId) {
+    const configSource = cliArgs.endpoint ? "command line arguments" : "environment variables";
+    console.error(`Dify External Knowledge MCP Server starting with config from ${configSource}`);
+  }
+  
   const transport = new StdioServerTransport();
   await server.connect(transport);
   console.error("Dify External Knowledge MCP Server running on stdio");

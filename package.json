@@ -1,6 +1,6 @@
 {
   "name": "@funtuantw/dify-external-knowledge-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for Dify External Knowledge API integration",
   "type": "module",
   "main": "dist/index.js",
@@ -32,7 +32,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/funtuan/dify-external-knowledge-mcp.git"
+    "url": "git+https://github.com/funtuan/dify-external-knowledge-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/funtuan/dify-external-knowledge-mcp/issues"

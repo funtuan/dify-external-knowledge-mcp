@@ -57,12 +57,15 @@ npm run dev
   "mcpServers": {
     "dify-knowledge": {
       "command": "node",
-      "args": ["/Users/chenbaihan/node-project/dify-external-knowledge-mcp/dist/index.js"],
-      "env": {
-        "DIFY_KNOWLEDGE_ENDPOINT": "https://your-endpoint.com",
-        "DIFY_API_KEY": "your-api-key-here",
-        "DIFY_KNOWLEDGE_ID": "your-knowledge-id-here"
-      }
+      "args": [
+        "/Users/chenbaihan/node-project/dify-external-knowledge-mcp/dist/index.js",
+        "--endpoint",
+        "https://your-endpoint.com",
+        "--api-key",
+        "your-api-key-here",
+        "--knowledge-id",
+        "your-knowledge-id-here"
+      ]
     }
   }
 }
@@ -83,3 +86,5 @@ npm run dev
 - ✅ 修正了過時的 MCP SDK API（使用 `McpServer` 替代 `Server`）
 - ✅ `knowledge_id` 現在從環境變數讀取，不需要在每次查詢時提供
 - ✅ 簡化了工具調用，只需提供查詢內容即可
+- ✅ **新增支援命令列參數配置** - 可使用 `--endpoint`、`--api-key`、`--knowledge-id` 參數
+- ✅ 命令列參數優先級高於環境變數，提供更靈活的配置方式

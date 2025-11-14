@@ -70,6 +70,27 @@ npm run build
 }
 ```
 
+使用命令列參數：
+
+```json
+{
+  "mcpServers": {
+    "dify-knowledge": {
+      "command": "npx",
+      "args": [
+        "@funtuantw/dify-external-knowledge-mcp",
+        "--endpoint",
+        "https://your-endpoint.com",
+        "--api-key",
+        "your-api-key-here",
+        "--knowledge-id",
+        "your-knowledge-id-here"
+      ]
+    }
+  }
+}
+```
+
 ## 使用方法
 
 ### 可用工具
